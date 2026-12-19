@@ -1,0 +1,13 @@
+[package]
+name = "grom-schema-derive"
+description = "The #[schema] attribute, re-exported by grom-schema"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.10", features = ["full"] }

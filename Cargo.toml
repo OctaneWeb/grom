@@ -1,0 +1,21 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+grom-schema = { path = "crates/grom-schema" }
+grom-schema-derive = { path = "crates/grom-schema-derive" }
+grom-store = { path = "crates/grom-store" }
+
+crc32fast = "1.5.6"
+# The layout features are part of the file format: naming them makes a conflicting choice
+# elsewhere in the dependency graph a compile error instead of unreadable files.
+rkyv = { version = "0.8.18", features = ["little_endian", "aligned", "pointer_width_32"] }
+rpds = "1.2.1"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = "1.54.2"

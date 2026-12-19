@@ -1,0 +1,10 @@
+[package]
+name = "grom-schema"
+description = "Describes Rust structs as table schemas and reads their columns by path"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+grom-schema-derive.workspace = true
+rkyv.workspace = true
+thiserror.workspace = true
