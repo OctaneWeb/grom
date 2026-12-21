@@ -1,6 +1,6 @@
 [package]
-name = "grom-schema-derive"
-description = "The #[schema] attribute, re-exported by grom-schema"
+name = "grom-derive"
+description = "The #[schema] attribute, re-exported by grom"
 version.workspace = true
 edition.workspace = true
 

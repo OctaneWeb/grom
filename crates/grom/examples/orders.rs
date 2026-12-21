@@ -1,6 +1,6 @@
 //! Run with `cargo run -p grom --example orders`.
 
-use grom::{Db, col, schema::Schema};
+use grom::{Db, columns};
 
 #[grom::schema]
 #[derive(Debug)]
@@ -16,7 +16,7 @@ pub struct Address {
     pub country: String,
 }
 
-#[grom::schema]
+#[grom::schema(index(status, shipping.country))]
 #[derive(Debug)]
 pub struct Order {
     pub id: i64,
@@ -47,11 +47,10 @@ fn order(id: i64, status: &str, cents: i64, city: &str, country: &str) -> Order 
 }
 
 #[tokio::main]
-async fn main() -> grom::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
-    let mut db = Db::open(dir.path()).await?;
+    let db = Db::open(dir.path()).await?;
     db.register::<Order>().await?;
-    println!("{} {}\n", Order::SCHEMA.name, Order::SCHEMA);
 
     let mut txn = db.begin();
     let orders = [
@@ -60,27 +59,16 @@ async fn main() -> grom::Result<()> {
         order(3, "paid", 48_000, "Berlin", "DE"),
         order(4, "paid", 7_500, "Austin", "US"),
     ];
-    db.insert(&mut txn, orders).await?;
-    txn.commit().await?;
+    txn.insert(orders)?;
+    txn.commit()?;
     db.flush().await?;
 
-    let txn = db.begin();
-    let paid: Vec<Order> = db
-        .table::<Order>()
-        .filter(
-            col("shipping.country")
-                .eq("US")
-                .and(col("status").eq("paid")),
-        )
-        .order_by_desc("total.cents")
-        .limit(20)
-        .fetch(&txn)
-        .await?;
-    for order in paid {
+    // The compiler checks these, so `order.total.cent` or `order.status.eq(1)` is an error.
+    let order = columns::<Order>();
+    let paid_in_us = order.status.eq("paid").and(order.shipping.country.eq("US"));
+    let largest_first = [order.total.cents.desc()];
+    for order in db.find_sorted(paid_in_us, largest_first, 20).await? {
         println!("{order:?}");
     }
-
-    let typo = db.table::<Order>().filter(col("total.cent").gt(10));
-    println!("\n{}", typo.fetch(&txn).await.unwrap_err());
     Ok(())
 }

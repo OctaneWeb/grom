@@ -1,0 +1,14 @@
+[package]
+name = "grom-inspect"
+description = "Shows what is in a grom database or its files, in the terminal"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+grom.workspace = true
+grom-format.workspace = true
+ratatui.workspace = true
+tokio = { workspace = true, features = ["rt"] }
+
+[dev-dependencies]
+tempfile.workspace = true

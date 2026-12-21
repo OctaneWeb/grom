@@ -1,15 +1,16 @@
 [package]
 name = "grom"
-description = "A typed, transactional database over grom-store"
+description = "A typed, transactional, embedded database"
 version.workspace = true
 edition.workspace = true
 
 [dependencies]
-grom-schema.workspace = true
-grom-store.workspace = true
+grom-derive.workspace = true
+grom-format.workspace = true
 rkyv.workspace = true
+rpds.workspace = true
 thiserror.workspace = true
-tokio = { workspace = true, features = ["rt", "sync"] }
+tokio = { workspace = true, features = ["rt"] }
 
 [dev-dependencies]
 tempfile.workspace = true

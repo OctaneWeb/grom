@@ -1,0 +1,9 @@
+[package]
+name = "grom-format"
+description = "Functions that read and write grom's files: a header that says where each value is, and a payload"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+crc32fast.workspace = true
+rkyv.workspace = true
